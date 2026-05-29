@@ -38,6 +38,7 @@ export function LocationPicker({
       : null
   )
   const [draft, setDraft] = useState(coords)
+  const [draftName, setDraftName] = useState<string | null>(null)
   const [open, setOpen] = useState(false)
   const [mounted, setMounted] = useState(false)
 
@@ -59,10 +60,15 @@ export function LocationPicker({
 
   function openPicker() {
     setDraft(coords)
+    setDraftName(null)
     setOpen(true)
   }
   function confirmPick() {
     setCoords(draft)
+    // Auto-fill nama kalau user pick dari search & belum isi nama manual
+    if (draftName && !name.trim()) {
+      setName(draftName)
+    }
     setOpen(false)
   }
   function clearPin() {
@@ -148,7 +154,11 @@ export function LocationPicker({
                 </button>
               </div>
 
-              <MapPickerInner initial={draft} onChange={setDraft} />
+              <MapPickerInner
+                initial={draft}
+                onChange={setDraft}
+                onNameChange={setDraftName}
+              />
 
               <div className="mt-3 flex gap-2">
                 <button
